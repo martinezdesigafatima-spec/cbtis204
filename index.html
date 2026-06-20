@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBTIS 204 - Oficial</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Roboto:wght@900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --guinda: #800020;
+            --gris-claro: #f4f4f4;
+            --gris-medio: #e0e0e0;
+            --blanco: #ffffff;
+            --negro: #333;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--negro);
+            background-color: var(--blanco);
+        }
+
+        /* --- NAVEGACIÓN --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 5%;
+            background: var(--blanco);
+            border-bottom: 4px solid var(--guinda);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container { display: flex; align-items: center; }
+        .logo-img { height: 70px; margin-right: 15px; }
+        .logo-text h1 { font-size: 22px; margin: 0; color: var(--guinda); font-family: 'Roboto', sans-serif; }
+
+        nav a {
+            text-decoration: none;
+            color: var(--negro);
+            font-weight: bold;
+            margin-left: 20px;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: var(--guinda); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(128, 0, 32, 0.7), rgba(128, 0, 32, 0.7)), 
+                        url('https://images.unsplash.com/photo-1523050853064-dbad323b7ff3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'); /* Sustituir por tu imagen de graduación */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--blanco);
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h2 { font-size: 50px; margin: 0; font-family: 'Roboto', sans-serif; text-transform: uppercase; }
+        .hero p { font-size: 24px; margin: 10px 0 30px; }
+        .btn-principal {
+            background: var(--blanco);
+            color: var(--guinda);
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+        .btn-principal:hover { background: var(--gris-medio); transform: scale(1.05); }
+
+        /* --- INFORMACIÓN ASPIRANTES --- */
+        .aspirantes { padding: 60px 10%; background: var(--gris-claro); }
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        
+        .info-box { background: var(--blanco); padding: 30px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border-top: 5px solid var(--guinda); }
+        .info-box h3 { color: var(--guinda); margin-top: 0; border-bottom: 2px solid var(--gris-claro); padding-bottom: 10px; }
+        .info-box ul { padding-left: 20px; line-height: 1.8; }
+
+        .nota-obligatoria {
+            background: #ffe6e6;
+            border-left: 6px solid #ff0000;
+            padding: 20px;
+            margin-top: 30px;
+            text-align: center;
+            font-weight: bold;
+            border-radius: 8px;
+        }
+
+        /* --- ESPECIALIDADES --- */
+        .especialidades { padding: 60px 5%; text-align: center; }
+        .especialidades h2 { font-size: 36px; color: var(--guinda); margin-bottom: 40px; }
+        
+        .grid-carreras {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+.card {
+            background: var(--blanco);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            border-bottom: 4px solid var(--gris-medio);
+        }
+
+        .card:hover { transform: translateY(-10px); border-bottom: 4px solid var(--guinda); }
+        .card img { width: 100%; height: 180px; object-fit: cover; }
+        .card h4 { padding: 15px; margin: 0; font-size: 18px; color: var(--guinda); }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--guinda);
+            color: var(--blanco);
+            padding: 40px 5%;
+            text-align: center;
+        }
+
+        .footer-logo { height: 80px; filter: brightness(0) invert(1); margin-bottom: 20px; }
+
+        @media (max-width: 768px) {
+            .hero h2 { font-size: 30px; }
+            header { flex-direction: column; text-align: center; }
+            nav { margin-top: 15px; }
+            nav a { margin: 0 10px; font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/54/Logo_DGETI.png" alt="Logo" class="logo-img"> <div class="logo-text">
+                <h1>CBTIS 204</h1>
+            </div>
+        </div>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#admision">Admisión</a>
+            <a href="#carreras">Carreras</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+        <h2>Formando los líderes del mañana</h2>
+        <p>CBTIS 204 - Excelencia Educativa</p>
+        <a href="#admision" class="btn-principal">¡Inicia tu futuro aquí!</a>
+    </section>
+
+    <section class="aspirantes" id="admision">
+        <div class="info-grid">
+            <div class="info-box">
+                <h3>Entrega de Fichas 2026</h3>
+                <p><strong>Horario:</strong> 08:00 a 13:00 hrs en oficinas de control escolar.</p>
+                <strong>Requisitos:</strong>
+                <ul>
+                    <li>Constancia de secundaria original</li>
+                    <li>Copia de CURP y Acta de Nacimiento</li>
+                    <li>2 fotografías tamaño infantil</li>
+                    <li>Comprobante de domicilio reciente</li>
+                    <li>Copia de INE del padre o tutor</li>
+                    <li>Número de celular con WhatsApp</li>
+                </ul>
+            </div>
+            <div class="info-box">
+                <h3>Beneficios de Estudiar Aquí</h3>
+                <ul>
+                    <li>Bachillerato Bivalente (Certificado + Título Profesional)</li>
+                    <li>Acceso a Beca Benito Juárez</li>
+                    <li>Seguro de vida y atención médica IMSS</li>
+                    <li>Servicio de enfermería</li>
+                    <li>Actividades culturales, cívicas y deportivas</li>
+                    <li>Modelo de Formación DUAL</li>
+                </ul>
+            </div>
+        </div>
+        <div class="nota-obligatoria">
+            ⚠️ ATENCIÓN: El curso propedéutico e inducción se realizará en el mes de agosto. ¡La asistencia es obligatoria!
+        </div>
+    </section>
+
+    <section class="especialidades" id="carreras">
+        <h2>Nuestras Especialidades</h2>
+        <div class="grid-carreras">
+            
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=400" alt="Recursos Humanos">
+                <h4>Admin. de Recursos Humanos</h4>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=400" alt="Contabilidad">
+                <h4>Contabilidad</h4>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=400" alt="Construcción">
+                <h4>Construcción</h4>
+            </div>
+<div class="card">
+                <img src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=400" alt="Ofimática">
+                <h4>Ofimática</h4>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1490818387583-1baba5e638af?auto=format&fit=crop&w=400" alt="Vida Saludable">
+                <h4>Vida Saludable</h4>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=400" alt="Turismo">
+                <h4>Gestión e Innovación Turística</h4>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1556742044-3c52d6e88c62?auto=format&fit=crop&w=400" alt="E-commerce">
+                <h4>E-commerce</h4>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/54/Logo_DGETI.png" alt="CBTIS 204" class="footer-logo">
+        <p><strong>Centro de Bachillerato Tecnológico Industrial y de Servicios No. 204</strong></p>
+        <p>📍 Tlalpujahua, Michoacán, México</p>
+        <p>© 2026 Todos los derechos reservados</p>
+    </footer>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBTIS 204 | Tlalpujahua</title>
+    <style>
+        :root {
+            --guinda: #800020;
+            --gris: #f4f4f4;
+            --blanco: #ffffff;
+            --negro: #333;
+        }
+        body { font-family: sans-serif; margin: 0; color: var(--negro); }
+
+        /* Header con el logo */
+        header { display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; background: var(--blanco); border-bottom: 4px solid var(--guinda); }
+        .logo { height: 60px; }
+        nav a { margin-left: 20px; text-decoration: none; color: var(--guinda); font-weight: bold; }
+
+        /* Hero con la imagen de fondo */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(128, 0, 32, 0.6), rgba(128, 0, 32, 0.6)), 
+                        url('https://images.unsplash.com/photo-1523050853064-dbad323b7ff3?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            color: var(--blanco); text-align: center;
+        }
+
+        /* Secciones */
+        .seccion { padding: 50px 5%; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .card { background: var(--gris); padding: 20px; border-radius: 8px; border-bottom: 5px solid var(--guinda); }
+        
+        footer { background: var(--guinda); color: var(--blanco); text-align: center; padding: 20px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/54/Logo_DGETI.png" alt="Logo CBTIS 204" class="logo">
+        <nav>
+            <a href="#">Inicio</a>
+            <a href="#info">Información</a>
+            <a href="#carreras">Especialidades</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Formando los líderes del mañana</h1>
+        <p>CBTIS 204</p>
+    </section>
+
+    <section id="info" class="seccion">
+        <h2>Información para Aspirantes</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Entrega de Fichas</h3>
+                <ul>
+                    <li>Horario: 8:00 a 13:00 hrs.</li>
+                    <li>Requisitos: Constancia de secundaria, CURP, Acta de nacimiento, 2 fotos, comprobante de domicilio, copia INE tutor, cel con WhatsApp.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Beneficios</h3>
+                <ul>
+                    <li>Bachillerato bivalente y título.</li>
+                    <li>Beca Benito Juárez y Seguro IMSS.</li>
+                    <li>Modelo DUAL y eventos deportivos.</li>
+                </ul>
+            </div>
+        </div>
+        <p><strong>Nota:</strong> El curso propedéutico e inducción se realizará en el mes de agosto. La asistencia es obligatoria.</p>
+    </section>
+
+   <section id="carreras" class="seccion" style="background: var(--gris);">
+        <h2>Nuestra Oferta Educativa</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=400" alt="Recursos Humanos" style="width: 100%; height: 150px; object-fit: cover; border-radius: 4px;">
+                <h3>Administración de Recursos Humanos</h3>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=400" alt="Contabilidad" style="width: 100%; height: 150px; object-fit: cover; border-radius: 4px;">
+                <h3>Contabilidad</h3>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=400" alt="Construcción" style="width: 100%; height: 150px; object-fit: cover; border-radius: 4px;">
+                <h3>Construcción</h3>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=400" alt="Ofimática" style="width: 100%; height: 150px; object-fit: cover; border-radius: 4px;">
+                <h3>Ofimática</h3>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1505576399279-565b52d4bec7?auto=format&fit=crop&w=400" alt="Vida Saludable" style="width: 100%; height: 150px; object-fit: cover; border-radius: 4px;">
+                <h3>Vida Saludable</h3>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=400" alt="Turismo" style="width: 100%; height: 150px; object-fit: cover; border-radius: 4px;">
+                <h3>Gestión de Innovación Turística</h3>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1556742044-3c52d6e88c62?auto=format&fit=crop&w=400" alt="E-commerce" style="width: 100%; height: 150px; object-fit: cover; border-radius: 4px;">
+                <h3>E-commerce</h3>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 CBTIS 204 - Tlalpujahua, Michoacán</p>
+    </footer>
+
+</body>
+</html>
